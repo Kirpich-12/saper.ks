@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сапёр</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<div class="panel">
+    <label>Размер поля: <input id="boardSize" type="range" min="4" max="20" value="10"></label>
+    <label>Размер клетки: <input id="tileSize" type="range" min="20" max="80" step="5" value="40"></label>
+
+    <div class="difficulty">
+        <label><input type="radio" name="diff" value="0.1"> Легко</label>
+        <label><input type="radio" name="diff" value="0.2" checked> Нормально</label>
+        <label><input type="radio" name="diff" value="0.4"> Сложно</label>
+    </div>
+
+    <button class="newGame">Новая игра</button>
+</div>
+
+<div class="board-wrap">
+    <div class="board"></div>
+    <div class="end-overlay"></div>
+</div>
+
+<script src="scrpit.js"></script>
+</body>
+</html>

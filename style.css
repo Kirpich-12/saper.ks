@@ -1,0 +1,155 @@
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+    color: #fff;
+    margin: 0;
+    padding: 20px 0;
+}
+
+.panel {
+    margin-bottom: 15px;
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    border-radius: 10px;
+    display: inline-block;
+    backdrop-filter: blur(6px);
+}
+
+.panel label {
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+button.newGame {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #10b981;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.25s;
+}
+
+button.newGame:hover {
+    background: #059669;
+    transform: translateY(-2px);
+}
+
+.board-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+.board {
+    margin: 20px auto 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    background: #1e293b;
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+}
+
+.tile {
+    background: #334155;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    transition: 0.18s ease;
+    color: #fff;
+    font-weight: bold;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.35),
+                0 2px 4px rgba(0,0,0,0.25);
+}
+
+.tile:hover:not(.open):not(.flag) {
+    background: #475569;
+    transform: scale(1.03);
+}
+
+.tile.open {
+    background: #64748b;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.4);
+    transform: scale(1);
+    animation: popOpen 0.25s ease;
+}
+
+.tile.flag {
+    background: #fbbf24;
+    color: #222;
+    animation: flagPop 0.2s;
+}
+
+.tile.bomb {
+    background: #ef4444 !important;
+    animation: bombBlink 0.4s ease-in-out infinite alternate;
+}
+
+.end-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s, transform 0.4s;
+    transform: scale(0.8);
+}
+
+.end-overlay.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.end-overlay::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    max-width: 400px;
+    height: auto;
+    min-height: 80px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 12px;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+.msg {
+    margin-top: 20px;
+    font-size: 26px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+/* Анимации */
+@keyframes popOpen {
+    0% { transform: scale(0.6); opacity: 0.2; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes flagPop {
+    0% { transform: scale(0.5) rotate(-20deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes bombBlink {
+    0% { box-shadow: 0 0 10px 2px rgba(255,0,0,0.4); }
+    100% { box-shadow: 0 0 25px 6px rgba(255,0,0,0.9); }
+}
